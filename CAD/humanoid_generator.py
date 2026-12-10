@@ -2,7 +2,7 @@
 """
 NAFSAN HUMANOID R1 - parametric 3D model generator
 ==================================================
-Otto-style 2-legged walking humanoid - micro:bit edition: BBC micro:bit V2 on a DFRobot
+2-legged walking humanoid - micro:bit edition: BBC micro:bit V2 on a DFRobot
 micro:Driver (DFR0548), 6 x SG90 micro servos (left/right hip, left/right ankle, left/right arm),
 Bluetooth LE built into the micro:bit, HC-SR04P (3.3 V) ultrasonic "eyes",
 2 x 18650 cells + 5 V / 3 A buck converter feeding the micro:Driver.

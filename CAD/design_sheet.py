@@ -115,7 +115,7 @@ def main():
     e(f'<rect width="{SHEET_W}" height="{SHEET_H}" fill="#fff"/>')
     e(f'<rect x="12" y="12" width="{SHEET_W - 24}" height="{SHEET_H - 24}" fill="none" stroke="#37474f" stroke-width="2"/>')
     t(40, 54, "NAFSAN HUMANOID R1 — 2D Design Sheet", 36, "start", "bold", "#e65100")
-    t(40, 92, "Otto-style 2-legged Bluetooth walking robot · micro:bit V2 + micro:Driver · 6× SG90 · "
+    t(40, 92, "2-legged Bluetooth walking robot · micro:bit V2 + micro:Driver · 6× SG90 · "
               f"HC-SR04 eyes   —   views drawn to scale (1 mm = {S} px), standing at the neutral pose, "
               "all dimensions in mm, numbers = parts list", 18, "start", "normal", "#546e7a")
 

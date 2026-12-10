@@ -1,5 +1,5 @@
 // ============================================================================
-//  NAFSAN HUMANOID R1 - micro:bit edition: Otto-style 2-legged walking robot
+//  NAFSAN HUMANOID R1 - micro:bit edition: 2-legged walking robot
 // ============================================================================
 //  Hardware : BBC micro:bit V2 on a DFRobot micro:Driver (DFR0548)
 //             6 x SG90 servos:  S1 hip L   S2 hip R   S3 ankle L   S4 ankle R

@@ -192,7 +192,7 @@ def main():
     cover = f"""
 <div class="cover">
   <div class="band"><div class="k">NAFSAN ROBOTICS · BUILD GUIDE</div><div class="t">HUMANOID R1</div>
-  <div class="s">3D-printed Otto-style Bluetooth walking robot · micro:bit V2 + micro:Driver · HC-SR04P · 6× SG90</div></div>
+  <div class="s">3D-printed two-legged Bluetooth walking robot · micro:bit V2 + micro:Driver · HC-SR04P · 6× SG90</div></div>
   <img src="{img_src(hero)}">
   <div class="spec">
     <div><b>84 × 129 × 140</b><span>mm standing (L × W × H)</span></div>

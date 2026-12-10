@@ -6,7 +6,7 @@ The robot is a rigid body standing on the outlines of its two soles. For every s
      the lowest centre of mass above the lowest sole point (local minimum, searched from the last tilt);
   2. yaw and position: the sole points that touch the floor (and touched it in the last step) do not
      slide - a 2D rigid fit of those points gives the new heading and position.
-This is how a slow Otto-style robot really moves: it rocks onto one foot, then the hips twist.
+This is how a slow two-legged servo robot really moves: it rocks onto one foot, then the hips twist.
 Used by check_fit.py (does every gait walk the right way, is it stable?) and animate.py (the video).
 """
 import math

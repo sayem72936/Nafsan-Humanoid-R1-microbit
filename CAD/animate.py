@@ -387,7 +387,7 @@ def overlay(img, t, tk):
             d.rounded_rectangle([40, y0, 700, y0 + 152 + (44 if t < T_INTRO else 0)], 16, fill=(255, 255, 255, int(a * 0.85)))
             d.text((70, y0 + 16), "NAFSAN", font=F_SUB, fill=ACCENT + (a,))
             d.text((66, y0 + 38), "HUMANOID R1", font=F_BIG, fill=INK + (a,))
-            sub = ("3D-printed Otto-style walking robot" if t < T_INTRO else
+            sub = ("3D-printed two-legged walking robot" if t < T_INTRO else
                    "micro:bit V2  ·  micro:Driver  ·  6 × SG90  ·  HC-SR04  ·  phone app")
             d.text((70, y0 + 114), sub, font=F_SUB if t < T_INTRO else F_SMALL, fill=(84, 110, 122, a))
             if t < T_INTRO:

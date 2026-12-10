@@ -1,9 +1,9 @@
-# NAFSAN HUMANOID R1 – micro:bit edition: 3D-printed Otto-style walking robot
+# NAFSAN HUMANOID R1 – micro:bit edition: 3D-printed two-legged walking robot
 
 ![NAFSAN HUMANOID R1 micro:bit](Images/humanoid_iso.png)
 
 A small two-legged robot that walks, turns on the spot, moonwalks, waves, dances and avoids obstacles
-on its own. It is in the style of the Otto biped, with arms added. This edition runs on a **BBC
+on its own. It is a small two-legged (biped) walker with arms. This edition runs on a **BBC
 micro:bit V2** plugged into a **DFRobot micro:Driver expansion board (DFR0548)** instead of an
 Arduino Nano. It moves on **6 SG90 micro servos** (2 hips, 2 ankles, 2 arms) and sees with an
 **HC-SR04P** (the eyes in its face). You drive it from a phone over the micro:bit's own
@@ -49,13 +49,13 @@ Six servos, three on each side:
 - **Ankle servo** (inside the leg, shaft forward): tilts the foot, so the robot rocks from one foot to the other.
 - **Arm servo** (in the side wall, shaft outward): swings the arm forward and up.
 
-It walks like an Otto robot:
+It walks the way small two-legged servo robots do:
 
 1. The ankles rock the robot onto one foot.
 2. The hips swing the free leg forward.
 3. Then it rocks onto the other foot and repeats.
 
-Every move is a set of smooth sine waves, one per joint, like the original Otto firmware. Both legs
+Every move is a set of smooth sine waves, one per joint, a common method for small servo walkers. Both legs
 are the same part, both arms are the same part, and the feet come as a left and a right.
 
 | Waving | Walking pose | Inside (lid off) |
@@ -429,7 +429,7 @@ the same tables, so change both together.
   The robot stands stable. Every move is run through the balance simulation for 6–14 s: it must go
   the right way and never fall over.
 
-The balance simulation (`biped_sim.py`) is quasi-static: it is good for slow Otto-style walking, but
+The balance simulation (`biped_sim.py`) is quasi-static: it is good for slow, shuffling biped walking, but
 it ignores momentum and slipping. On a real floor the speed and turning rate will differ a little
 from the simulation.
 
@@ -445,7 +445,7 @@ from the simulation.
 | A joint moves the wrong way | Run the servo test (`X`, section 8) and flip that joint's `DIR`. |
 | Walks in a curve | Trim the hips (section 8) so both legs point straight forward in calibrate pose. |
 | Falls over sideways, or the feet drag | Trim the ankles so both soles are flat. Use a lower speed. Add rubber strips to the soles. |
-| Hardly moves on carpet | Otto-style robots shuffle. Walk them on a hard, smooth floor. |
+| Hardly moves on carpet | Small biped robots shuffle. Walk them on a hard, smooth floor. |
 
 ## Licence
 
@@ -453,3 +453,5 @@ from the simulation.
 licensed **CC BY-NC-SA 4.0: non-commercial use only**. You may build, change and share it for personal,
 school and club use if you credit NAFSAN ROBOTICS and share your changes the same way. Selling parts, kits,
 robots or files, or using the code or designs commercially, needs written permission. See [LICENSE](LICENSE).
+
+BBC micro:bit is a trademark of the Micro:bit Educational Foundation. NAFSAN ROBOTICS is not connected with or endorsed by the Foundation.
