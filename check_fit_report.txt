@@ -1,0 +1,120 @@
+1. Printed parts
+  OK   body       is one solid piece  68.1 cm3, 1 piece(s)
+  OK   lid        is one solid piece  18.1 cm3, 1 piece(s)
+  OK   tray       is one solid piece  9.6 cm3, 1 piece(s)
+  OK   leg        is one solid piece  5.7 cm3, 1 piece(s)
+  OK   left foot  is one solid piece  7.8 cm3, 1 piece(s)
+  OK   right foot is one solid piece  7.8 cm3, 1 piece(s)
+  OK   arm        is one solid piece  4.3 cm3, 1 piece(s)
+  OK   right foot is the mirror image of the left
+2. Fits
+  OK   hip servo L fits its floor window  overlap 0.00 mm3
+  OK   hip servo L goes in from below  max overlap 0.00 mm3
+  OK   hip servo L case clears the window (ears take the load)  gap 0.30 mm
+  OK   hip servo L ear screws hit the pilot holes  0.00 mm off
+  OK   hip servo L ear screw at x = +19.4: thread in the floor  pilot hole clear, 100 % plastic around it
+  OK   hip servo L ear screw at x = -8.4: thread in the floor  pilot hole clear, 100 % plastic around it
+  OK   arm servo L fits its side window  overlap -0.00 mm3
+  OK   arm servo L goes in from outside  max overlap 0.00 mm3
+  OK   arm servo L ear screw at x = +17.4: thread in wall + rib  pilot hole clear, 100 % plastic around it
+  OK   arm servo L ear screw at x = -10.4: thread in wall + rib  pilot hole clear, 100 % plastic around it
+  OK   hip servo R fits its floor window  overlap 0.00 mm3
+  OK   hip servo R goes in from below  max overlap 0.00 mm3
+  OK   hip servo R case clears the window (ears take the load)  gap 0.30 mm
+  OK   hip servo R ear screws hit the pilot holes  0.00 mm off
+  OK   hip servo R ear screw at x = +19.4: thread in the floor  pilot hole clear, 100 % plastic around it
+  OK   hip servo R ear screw at x = -8.4: thread in the floor  pilot hole clear, 100 % plastic around it
+  OK   arm servo R fits its side window  overlap -0.00 mm3
+  OK   arm servo R goes in from outside  max overlap 0.00 mm3
+  OK   arm servo R ear screw at x = +17.4: thread in wall + rib  pilot hole clear, 100 % plastic around it
+  OK   arm servo R ear screw at x = -10.4: thread in wall + rib  pilot hole clear, 100 % plastic around it
+  OK   ankle servo (L leg) fits the leg  overlap 0.00 mm3
+  OK   ankle servo (L leg) slides in from behind  max overlap 0.00 mm3
+  OK   ankle servo (R leg) fits the leg  overlap 0.00 mm3
+  OK   ankle servo (R leg) slides in from behind  max overlap 0.00 mm3
+  OK   ankle servo ear screw at y = -13.9: thread in the leg  pilot hole clear, 100 % plastic around it
+  OK   ankle servo ear screw at y = +13.9: thread in the leg  pilot hole clear, 100 % plastic around it
+  OK   hip horn fits the leg pocket  overlap 0.00 mm3
+  OK   hip horn is locked in the leg (turning 7 deg hits)  21.9 mm3
+  OK   ankle horn fits the L foot pocket  overlap 0.00 mm3
+  OK   ankle horn is locked in the L foot  21.9 mm3
+  OK   arm horn fits the arm pocket (L)  overlap 0.00 mm3
+  OK   arm horn is locked in the arm (L)  21.9 mm3
+  OK   ankle horn fits the R foot pocket  overlap 0.00 mm3
+  OK   ankle horn is locked in the R foot  21.9 mm3
+  OK   arm horn fits the arm pocket (R)  overlap 0.00 mm3
+  OK   arm horn is locked in the arm (R)  21.9 mm3
+  OK   L hip horn screw reachable from below (before the ankle servo)  overlap 0.00 mm3
+  OK   L ankle horn screw reachable from the front  overlap 0.00 mm3
+  OK   L ankle ear screw at y = +12.1 reachable from behind  overlap 0.00 mm3
+  OK   L ankle ear screw at y = +39.9 reachable from behind  overlap 0.00 mm3
+  OK   L hip servo ear screw at x = +19.4 reachable from below  overlap 0.00 mm3
+  OK   L hip servo ear screw at x = -8.4 reachable from below  overlap 0.00 mm3
+  OK   L arm horn screw reachable from outside  overlap 0.00 mm3
+  OK   L arm servo ear screw at x = +17.4 reachable from outside  overlap -0.00 mm3
+  OK   L arm servo ear screw at x = -10.4 reachable from outside  overlap 0.00 mm3
+  OK   R hip horn screw reachable from below (before the ankle servo)  overlap 0.00 mm3
+  OK   R ankle horn screw reachable from the front  overlap 0.00 mm3
+  OK   R ankle ear screw at y = -12.1 reachable from behind  overlap 0.00 mm3
+  OK   R ankle ear screw at y = -39.9 reachable from behind  overlap 0.00 mm3
+  OK   R hip servo ear screw at x = +19.4 reachable from below  overlap 0.00 mm3
+  OK   R hip servo ear screw at x = -8.4 reachable from below  overlap 0.00 mm3
+  OK   R arm horn screw reachable from outside  overlap 0.00 mm3
+  OK   R arm servo ear screw at x = +17.4 reachable from outside  overlap -0.00 mm3
+  OK   R arm servo ear screw at x = -10.4 reachable from outside  overlap 0.00 mm3
+  OK   lid sits on the body
+  OK   lid screw (-27, +39): lid hole / post hole line up  0.00 / 0.00 mm off
+  OK   lid screw (-27, -39): lid hole / post hole line up  0.00 / 0.00 mm off
+  OK   lid screw (+26, +39): lid hole / post hole line up  0.00 / 0.00 mm off
+  OK   lid screw (+26, -39): lid hole / post hole line up  0.00 / 0.00 mm off
+  OK   tray rests on the ledges  sinks 0.3 mm -> 69.8 mm3
+  OK   lid pins hold the tray down  tray up 0.3 mm -> 17.6 mm3
+  OK   tray can be lowered in from the top  max overlap 0.00 mm3
+  OK   HC-SR04 goes in: lowered behind the face, then pushed forward  max overlap 0.00 mm3
+  OK   HC-SR04 is held (eye holes + the tray's front edge stop it moving)  min 16.00 mm3
+  OK   eyes stick out of the face  9.8 mm
+3. Assembled robot
+  OK   assembled robot (60 x 56 mm board): no clashes between body, lid, tray, servos, battery, boards, screws
+  OK   power switch clears the board (60 x 56 mm board)  7.4 mm
+  OK   board clears the body walls (60 x 56 mm board)  1.5 mm
+  OK   assembled robot (69 x 54 mm board): no clashes between body, lid, tray, servos, battery, boards, screws
+  OK   power switch clears the board (69 x 54 mm board)  2.8 mm
+  OK   board clears the body walls (69 x 54 mm board)  2.5 mm
+  OK   assembled robot (53 x 36 mm board): no clashes between body, lid, tray, servos, battery, boards, screws
+  OK   power switch clears the board (53 x 36 mm board)  7.7 mm
+  OK   board clears the body walls (53 x 36 mm board)  11.5 mm
+4. Motion (whole firmware range)
+  OK   L leg: whole range (hip -30..30, ankle -30..30) clear of the body and its own foot  worst 0.02 mm3 hip +30 ankle -30
+  OK   L arm: whole range (5..175 deg) clear of the body and the legs  worst 0.00 mm3
+  OK   R leg: whole range (hip -30..30, ankle -30..30) clear of the body and its own foot  worst 0.02 mm3 hip -30 ankle +30
+  OK   R arm: whole range (5..175 deg) clear of the body and the legs  worst 0.00 mm3
+  OK   the soles never overlap seen from above (all firmware poses)  closest 12.3 mm
+  OK   left and right legs never touch in any firmware pose (1201 leg poses, 229 close ones tested)  worst 0.00 mm3 
+  OK   firmware joint limits = tested ranges
+5. Standing and walking
+  OK   both soles flat on the ground at the neutral pose  sole z = -47.10
+  OK   only the soles touch the ground (everything else clears it)  14.4 mm
+  OK   standing: centre of mass well inside the feet  19.3 mm margin, mass 326 g, CoM 71 mm above the ground
+  OK   'F' goes the right way and stays on its feet (8 s at speed 7)  x +138 mm, max tilt 1.0 deg
+  OK   'B' goes the right way and stays on its feet (8 s at speed 7)  x -138 mm, max tilt 1.0 deg
+  OK   'L' goes the right way and stays on its feet (8 s at speed 7)  yaw +126 deg, max tilt 1.0 deg
+  OK   'R' goes the right way and stays on its feet (8 s at speed 7)  yaw -125 deg, max tilt 1.0 deg
+  OK   'Y' goes the right way and stays on its feet (8 s at speed 7)  y +11 mm, max tilt 6.8 deg
+  OK   'T' goes the right way and stays on its feet (8 s at speed 7)  y -19 mm, max tilt 6.7 deg
+  OK   'Z' stays on its feet and on the spot  max tilt 4.2 deg, drift 1 mm
+  OK   'J' stays on its feet and on the spot  max tilt 0.0 deg, drift 0 mm
+  OK   'W' stays on its feet and on the spot  max tilt 0.4 deg, drift 0 mm
+  OK   'U' stays on its feet and on the spot  max tilt 0.0 deg, drift 0 mm
+  OK   'E' stays on its feet and on the spot  max tilt 4.2 deg, drift 0 mm
+  OK   sketch joint limits / neutral / directions match the simulation
+  OK   sketch move table matches the simulation
+  OK   sketch action WAVE matches the simulation
+  OK   sketch action HANDSUP matches the simulation
+  OK   sketch action DANCE matches the simulation
+  OK   sketch action SWING_X4 matches the simulation
+  OK   sketch action BOUNCE_X4 matches the simulation
+  OK   sketch action TEST matches the simulation
+  OK   sketch step period matches the simulation
+
+112/112 checks passed
+ALL CHECKS PASSED

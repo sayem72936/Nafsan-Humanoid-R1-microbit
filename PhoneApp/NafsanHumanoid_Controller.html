@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#12161f"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NAFSAN HUMANOID R1 controller</title>
+<style>:root{--acc:#ff6d00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#12161f;color:#fff;font-family:Segoe UI,Roboto,Arial,sans-serif;
+     display:flex;justify-content:center;touch-action:manipulation}
+.app{width:100%;max-width:480px;padding:14px 14px 28px}
+h1{margin:4px 0 0;text-align:center;color:var(--acc);font-size:28px;letter-spacing:1px}
+.sub{text-align:center;color:#90a4ae;font-size:13px;margin-bottom:10px}
+.row{display:flex;gap:8px;margin:7px 0}
+.row>*{flex:1}
+button{border:0;border-radius:12px;color:#fff;font-weight:700;font-size:15px;padding:0 4px;height:52px;
+       background:#263238;font-family:inherit;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+button:active,button.on{filter:brightness(1.35);transform:translateY(1px)}
+button.acc{background:var(--acc)} button.red{background:#d50000} button.cyan{background:#00b8d4}
+button.purple{background:#6a1b9a} button.grey{background:#455a64} button.green{background:#2e7d32}
+button.big{height:78px;font-size:30px}
+button.toggle.on{background:#00b8d4}
+#status{text-align:center;font-weight:700;font-size:15px;color:#ff5252;margin:6px 0 2px}
+#status.ok{color:#69f0ae}
+#tele{text-align:center;font-weight:700;color:#00b8d4;font-size:15px;min-height:20px}
+.lbl{font-weight:700;text-align:center;margin-top:10px;font-size:15px}
+.sl{display:flex;align-items:center;gap:10px;margin:4px 0}
+.sl span{width:92px;font-size:14px;color:#cfd8dc}
+.sl b{width:44px;text-align:right;font-size:14px}
+input[type=range]{flex:1;accent-color:var(--acc);height:32px}
+.note{color:#78909c;font-size:12px;text-align:center;margin-top:14px;line-height:1.45}
+.sec{color:#90a4ae;font-size:12px;letter-spacing:1px;margin:14px 2px 2px;text-transform:uppercase}
+</style></head>
+<body><div class="app">
+<h1>NAFSAN HUMANOID R1</h1><div class="sub">2-legged walking robot · micro:bit edition</div>
+<div class="row"><button id="connect" class="cyan">CONNECT</button><button id="disconnect" class="grey">DISCONNECT</button></div>
+<div id="status">● Not connected</div>
+<div id="tele">Eyes -- cm</div>
+<div class="row"><button class="big acc" data-hold="F">▲</button></div>
+<div class="row"><button class="big acc" data-hold="L">⟲</button><button class="big red" data-tap="S">■</button><button class="big acc" data-hold="R">⟳</button></div>
+<div class="row"><button class="big acc" data-hold="B">▼</button></div>
+<div class="row"><button class="" data-hold="Y">◀ MOONWALK</button><button class="" data-hold="T">MOONWALK ▶</button></div>
+<div class="sl"><span>Speed</span><input type="range" id="spd" min="1" max="10" value="7" step="1"><b id="spd_v"></b></div>
+<div class="sec">Actions</div>
+<div class="row"><button class="purple" data-tap="W" data-status="Waving hello">WAVE</button><button class="purple" data-tap="U" data-status="Hands up">HANDS UP</button><button class="purple" data-tap="E" data-status="Dancing">DANCE</button></div>
+<div class="row"><button class="purple" data-tap="Z" data-status="Swinging">SWING</button><button class="purple" data-tap="J" data-status="Bouncing">BOUNCE</button><button class="grey" data-hold="V" data-up="v" data-norep="1">HORN</button></div>
+<div class="sec">Modes</div>
+<div class="row"><button class="grey" data-tap="M" data-status="Manual">MANUAL</button><button class="grey" data-tap="A" data-status="Auto obstacle avoid">AUTO AVOID</button><button class="grey" data-tap="P" data-status="Home pose">HOME</button></div>
+<div class="row"><button class="grey" data-tap="C" data-status="Calibrate: all servos at 90°">CALIBRATE</button><button class="grey" data-tap="X" data-status="Servo test: each joint in turn">SERVO TEST</button></div>
+<div class="note">Held arrows walk, release = stop. Android: Chrome · iPhone: Bluefy browser.<br>micro:bit buttons: A = calibrate · B = wave · A+B = auto avoid</div>
+</div>
+<script>
+const UART = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+const CFG = {"stopCmd": "S", "sliders": [{"id": "spd", "cmd": "#", "digit": true, "sendOnConnect": true}]};
+let dev = null, rx = null, queue = Promise.resolve(), held = null, holdTimer = null, buf = "";
+const $ = id => document.getElementById(id);
+
+function status(t, ok) { const s = $("status"); s.textContent = (ok ? "● " : "● ") + t; s.className = ok ? "ok" : ""; }
+
+function send(cmd) {
+  if (!rx) return;
+  const data = new TextEncoder().encode(cmd + "\n");
+  queue = queue.then(() => (rx.properties.writeWithoutResponse ? rx.writeValueWithoutResponse(data)
+                                                                  : rx.writeValue(data))).catch(() => {});
+}
+
+async function connect() {
+  if (!navigator.bluetooth) {
+    alert("This browser has no Web Bluetooth.\nAndroid: use Chrome.  iPhone: use the Bluefy browser.");
+    return;
+  }
+  try {
+    status("Searching…", false);
+    dev = await navigator.bluetooth.requestDevice({filters: [{namePrefix: "BBC micro:bit"}], optionalServices: [UART]});
+    dev.addEventListener("gattserverdisconnected", () => { rx = null; status("Disconnected", false); });
+    const server = await dev.gatt.connect();
+    const svc = await server.getPrimaryService(UART);
+    const chars = await svc.getCharacteristics();
+    let tx = null;
+    for (const c of chars) {
+      if (c.properties.write || c.properties.writeWithoutResponse) rx = c;
+      if (c.properties.notify || c.properties.indicate) tx = c;
+    }
+    if (tx) {
+      await tx.startNotifications();
+      tx.addEventListener("characteristicvaluechanged", ev => {
+        buf += new TextDecoder().decode(ev.target.value);
+        let i;
+        while ((i = buf.indexOf("\n")) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (line) $("tele").textContent = line; }
+      });
+    }
+    status("Connected to " + (dev.name || "micro:bit"), true);
+    send("#");
+    for (const s of CFG.sliders || []) if (s.sendOnConnect) slide(s, $(s.id).value);
+  } catch (e) {
+    status(e && e.name === "NotFoundError" ? "Not connected" : "Could not connect: " + e.message, false);
+  }
+}
+
+function disconnect() { if (dev && dev.gatt.connected) { send("D"); setTimeout(() => dev.gatt.disconnect(), 150); } }
+
+let upCmd = null;
+function press(cmd, up, rep) { release(); held = cmd; upCmd = up; send(cmd); if (rep) holdTimer = setInterval(() => send(held), 200); }
+function release() {
+  if (held === null) return;
+  clearInterval(holdTimer); held = null; if (upCmd) send(upCmd);
+}
+
+function slide(s, v) {
+  $(s.id + "_v").textContent = (s.show ? s.show.replace("#", v) : v);
+  if (s.cmd) send(s.cmd.replace("#", s.digit ? String(Math.max(0, Math.min(9, v - 1))) : v));
+}
+
+function wire() {
+  document.querySelectorAll("button[data-hold]").forEach(b => {
+    const c = b.dataset.hold, up = b.dataset.up !== undefined ? b.dataset.up : CFG.stopCmd, rep = b.dataset.norep === undefined;
+    const down = e => { e.preventDefault(); press(c, up, rep); b.classList.add("on"); };
+    const up = e => { e.preventDefault(); b.classList.remove("on"); release(); };
+    b.addEventListener("pointerdown", down); b.addEventListener("pointerup", up);
+    b.addEventListener("pointerleave", up); b.addEventListener("pointercancel", up);
+  });
+  document.querySelectorAll("button[data-tap]").forEach(b => b.addEventListener("click", () => {
+    send(b.dataset.tap);
+    if (b.dataset.status) $("tele").textContent = b.dataset.status;
+  }));
+  document.querySelectorAll("button[data-toggle]").forEach(b => {
+    const [on, off, lon, loff] = b.dataset.toggle.split("|");
+    b.addEventListener("click", () => {
+      const now = !b.classList.contains("on"); b.classList.toggle("on", now);
+      b.textContent = now ? lon : loff; send(now ? on : off);
+    });
+  });
+  for (const s of CFG.sliders || []) {
+    const el = $(s.id);
+    let t = 0;
+    el.addEventListener("input", () => { const n = Date.now(); if (n - t > 60 || !s.throttle) { t = n; slide(s, el.value); } });
+    el.addEventListener("change", () => slide(s, el.value));
+    $(s.id + "_v").textContent = s.show ? s.show.replace("#", el.value) : el.value;
+  }
+  $("connect").onclick = connect; $("disconnect").onclick = disconnect;
+  window.addEventListener("blur", release);
+}
+window.addEventListener("load", wire);
+</script>
+</body></html>
